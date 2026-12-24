@@ -5,6 +5,87 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0](https://github.com/mrwogu/promptscript/compare/v1.29.1...v2.0.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cli:** read the universal directory in validate and check ([#1076](https://github.com/mrwogu/promptscript/issues/1076))
+* **resolver:** send registry tokens only over https ([#996](https://github.com/mrwogu/promptscript/issues/996))
+
+### Features
+
+* **cli:** add prs diff --check, PS045 upgrade note, safer lock break ([#826](https://github.com/mrwogu/promptscript/issues/826)) ([5afc9ce](https://github.com/mrwogu/promptscript/commit/5afc9ce03ffd2df48de96f20dcea499d2729ffa8))
+* **formatters:** add user-prompt-submit hook event ([#825](https://github.com/mrwogu/promptscript/issues/825)) ([9acba7b](https://github.com/mrwogu/promptscript/commit/9acba7bcd66775e9f7a62cdb618cc68373b3f7cd))
+* **parser:** add longer fences for text blocks ([#901](https://github.com/mrwogu/promptscript/issues/901)) ([57e67bd](https://github.com/mrwogu/promptscript/commit/57e67bdc5ba50d402186653fe7ad6d18d5b1ac67))
+* **playground:** show output by owner, explain replaced files ([#832](https://github.com/mrwogu/promptscript/issues/832)) ([7b04073](https://github.com/mrwogu/promptscript/commit/7b04073421432ee7a0847a79be1d9da072657e5d))
+* **validator:** warn on sampling params the model rejects ([#821](https://github.com/mrwogu/promptscript/issues/821)) ([3e72dce](https://github.com/mrwogu/promptscript/commit/3e72dce11ed120edf16f42b006bf2f21dea078b3)), refs [#582](https://github.com/mrwogu/promptscript/issues/582)
+
+
+### Bug Fixes
+
+* **ci:** rerun tests when a file they read changes ([#960](https://github.com/mrwogu/promptscript/issues/960)) ([80e5a2b](https://github.com/mrwogu/promptscript/commit/80e5a2b461705a0e432f7eb3ec7512d176b3c104))
+* **cli:** check only the executable bit and share the ownership rule ([#887](https://github.com/mrwogu/promptscript/issues/887)) ([94735fd](https://github.com/mrwogu/promptscript/commit/94735fd09114323adcacc2bfbe6422cb59f7c395))
+* **cli:** check the generation marker in compile and diff ([#876](https://github.com/mrwogu/promptscript/issues/876)) ([07d805d](https://github.com/mrwogu/promptscript/commit/07d805ddbef9cf3630c33173dd605d7aa309a6ac))
+* **cli:** do not read generated skills back as sources ([#928](https://github.com/mrwogu/promptscript/issues/928)) ([636e84f](https://github.com/mrwogu/promptscript/commit/636e84f13af5161dc3a359f6fcf01d813dcf3384))
+* **cli:** keep file text out of YAML errors of the config ([#974](https://github.com/mrwogu/promptscript/issues/974)) ([d02e0d6](https://github.com/mrwogu/promptscript/commit/d02e0d64e9116295c9ab1d019c580e44de3d0efb))
+* **cli:** keep moved and copied skill sources ([#1002](https://github.com/mrwogu/promptscript/issues/1002)) ([fb021a8](https://github.com/mrwogu/promptscript/commit/fb021a8e448bf1db8ed032ee5725a98d66c0bbc2))
+* **cli:** keep registry credentials out of the lockfile ([#973](https://github.com/mrwogu/promptscript/issues/973)) ([40ffba7](https://github.com/mrwogu/promptscript/commit/40ffba7815d3f4873ce538bcddb8fcaab48a998e))
+* **cli:** parse config before env values, no local paths in headers ([#823](https://github.com/mrwogu/promptscript/issues/823)) ([d307ba2](https://github.com/mrwogu/promptscript/commit/d307ba2261815ef9bc12c40ef4d68045db2b9c7e))
+* **cli:** place the new skill import right in rare layouts ([#980](https://github.com/mrwogu/promptscript/issues/980)) ([c1be337](https://github.com/mrwogu/promptscript/commit/c1be3377c96eec4582f1891cd143c612ac2d4224))
+* **cli:** read imports from the parser in skills and migrate ([#947](https://github.com/mrwogu/promptscript/issues/947)) ([1a24233](https://github.com/mrwogu/promptscript/commit/1a242339d82239d381d5aafc935f5521ba799d05))
+* **cli:** read the universal directory in validate and check ([#1076](https://github.com/mrwogu/promptscript/issues/1076)) ([dba06b7](https://github.com/mrwogu/promptscript/commit/dba06b74149ca0b8ab8e9efb01b248cff0b333ec))
+* **cli:** show resolver warnings in codeowners and explain ([#1069](https://github.com/mrwogu/promptscript/issues/1069)) ([5bd28e4](https://github.com/mrwogu/promptscript/commit/5bd28e49279e926724bf662c8d1fdb6537caf739))
+* **cli:** show resolver warnings in validate and check ([#1062](https://github.com/mrwogu/promptscript/issues/1062)) ([8c926bc](https://github.com/mrwogu/promptscript/commit/8c926bcfd05c177a565366a533a21821fee51fe8))
+* **core:** give a merged field the line of its own statement ([#1061](https://github.com/mrwogu/promptscript/issues/1061)) ([d356f35](https://github.com/mrwogu/promptscript/commit/d356f35a4fd7bdbc49ae5534ce153e713eede1f4))
+* **core:** insert a drafted model after the whole last entry ([#954](https://github.com/mrwogu/promptscript/issues/954)) ([5f69619](https://github.com/mrwogu/promptscript/commit/5f69619fa8df21382de150f89f96042bec1d2674))
+* **core:** read a field type of the author as plain data ([#1038](https://github.com/mrwogu/promptscript/issues/1038)) ([21b5892](https://github.com/mrwogu/promptscript/commit/21b58929f7b6452b34e9e50b0b7d6418cd42d136))
+* **core:** report findings of merged texts where they are written ([#967](https://github.com/mrwogu/promptscript/issues/967)) ([235510c](https://github.com/mrwogu/promptscript/commit/235510c62f042b28d16e07454a91967d00b46ff3))
+* **core:** set antigravity default version to simple in the catalog ([#903](https://github.com/mrwogu/promptscript/issues/903)) ([a05e922](https://github.com/mrwogu/promptscript/commit/a05e92274a467d594b2f734987e25d15c6113d0d))
+* **formatters:** keep agent fields written as text blocks ([#999](https://github.com/mrwogu/promptscript/issues/999)) ([fd0c53b](https://github.com/mrwogu/promptscript/commit/fd0c53bf1ae4caaf84c7b19274542f51f907f87d))
+* **formatters:** keep fences, headings and indented code as written ([#1059](https://github.com/mrwogu/promptscript/issues/1059)) ([42e4dd6](https://github.com/mrwogu/promptscript/commit/42e4dd670a1e6f472c8931040f8089f65f379d0c))
+* **formatters:** keep named restrictions and indentation of bodies ([#1043](https://github.com/mrwogu/promptscript/issues/1043)) ([690ecfa](https://github.com/mrwogu/promptscript/commit/690ecfa87d2a29f94642170a7070de3846c8e094))
+* **formatters:** keep quotes and hyphens of a restriction ([#1056](https://github.com/mrwogu/promptscript/issues/1056)) ([b33932e](https://github.com/mrwogu/promptscript/commit/b33932e487c28eb07363ad2282cb35515fffb8ab))
+* **formatters:** keep type names in bundles, report bad examples ([#1049](https://github.com/mrwogu/promptscript/issues/1049)) ([e6279f8](https://github.com/mrwogu/promptscript/commit/e6279f8425d6bc9f662a4a2da750b9239c35bcab))
+* **formatters:** keep type names, nested lists and inline code ([#1045](https://github.com/mrwogu/promptscript/issues/1045)) ([8dc28d2](https://github.com/mrwogu/promptscript/commit/8dc28d230536fdf5de8c69b580d066910aec0df5))
+* **formatters:** print all content of standards, knowledge and text values ([#877](https://github.com/mrwogu/promptscript/issues/877)) ([62e53ca](https://github.com/mrwogu/promptscript/commit/62e53cafe3fa4ba505ab0042d116252e456561ab))
+* **importer:** do not copy files that are referenced with [@path](https://github.com/path) ([#899](https://github.com/mrwogu/promptscript/issues/899)) ([04da259](https://github.com/mrwogu/promptscript/commit/04da259eeb5400dbdf35291d0987b155af73b034))
+* **importer:** keep heading text and Cursor rule scopes ([#936](https://github.com/mrwogu/promptscript/issues/936)) ([8ee05d6](https://github.com/mrwogu/promptscript/commit/8ee05d6cc90db7893ed5de8dd704712ff692e1a9))
+* **importer:** keep list items together with their code blocks ([#966](https://github.com/mrwogu/promptscript/issues/966)) ([81ed627](https://github.com/mrwogu/promptscript/commit/81ed62717076b113217f30c08bdc1b68e1dc7ac9))
+* **importer:** keep list items under their own lead line ([#977](https://github.com/mrwogu/promptscript/issues/977)) ([0e7eb14](https://github.com/mrwogu/promptscript/commit/0e7eb1435c005ce3e37a024739f6acec886d9af2))
+* **importer:** keep the content of a map key out of the notes ([#1072](https://github.com/mrwogu/promptscript/issues/1072)) ([07b11fa](https://github.com/mrwogu/promptscript/commit/07b11faabca354084fd07185b4c5bb3e3323b3d5))
+* **importer:** keep triple quotes with a longer text fence ([#975](https://github.com/mrwogu/promptscript/issues/975)) ([aaca062](https://github.com/mrwogu/promptscript/commit/aaca062455da086e6f3ce603cfdb6a0138db8379))
+* **importer:** read lead lines of indented code and files with a BOM ([#992](https://github.com/mrwogu/promptscript/issues/992)) ([9b7d5bb](https://github.com/mrwogu/promptscript/commit/9b7d5bb8882bb8e89fc88d7e1b5c107fef4f536d))
+* **importer:** write canonical blocks and keep imported text ([#885](https://github.com/mrwogu/promptscript/issues/885)) ([b995608](https://github.com/mrwogu/promptscript/commit/b9956081b47f504318d5b2a08a92c11864f5416d))
+* **parser:** accept a byte order mark at the start of a file ([#987](https://github.com/mrwogu/promptscript/issues/987)) ([107f11c](https://github.com/mrwogu/promptscript/commit/107f11cfc92bf8befeede677c6b3b81eff6974a8))
+* **parser:** correct leftovers of long text fences ([#935](https://github.com/mrwogu/promptscript/issues/935)) ([4c243c3](https://github.com/mrwogu/promptscript/commit/4c243c3971fd96b87bc83fa072b203f8c122e9c5))
+* **parser:** keep comments inside [@meta](https://github.com/meta) in place ([#831](https://github.com/mrwogu/promptscript/issues/831)) ([62c3293](https://github.com/mrwogu/promptscript/commit/62c3293ab83ac8087cfff04cb98664560d68146e))
+* **playground:** load the dev server without Node modules ([#963](https://github.com/mrwogu/promptscript/issues/963)) ([49bfb99](https://github.com/mrwogu/promptscript/commit/49bfb9939f1734753be7306e4d6cdc5463756d2a))
+* **playground:** open only .prs files on server events ([#1044](https://github.com/mrwogu/promptscript/issues/1044)) ([3f6a73e](https://github.com/mrwogu/promptscript/commit/3f6a73e1f83ec6661f0a19ac57d45f330ac24d9a))
+* **resolver:** git lookup on Windows, user env and file:// vendoring ([#822](https://github.com/mrwogu/promptscript/issues/822)) ([e02db1c](https://github.com/mrwogu/promptscript/commit/e02db1cf14ab652af69872e1c8ab213650d9b167))
+* **resolver:** ignore the internal keys of a skill in a file ([#1054](https://github.com/mrwogu/promptscript/issues/1054)) ([13be892](https://github.com/mrwogu/promptscript/commit/13be8928f7ae3798550bbd8e61eeb1f02d85399b))
+* **resolver:** keep .prs contracts equal to the registry ones ([#1014](https://github.com/mrwogu/promptscript/issues/1014)) ([a1555c1](https://github.com/mrwogu/promptscript/commit/a1555c12ab3c160c35a430c528ce9679b7ab24f7))
+* **resolver:** keep registry credentials on their own host ([#856](https://github.com/mrwogu/promptscript/issues/856)) ([400cdc6](https://github.com/mrwogu/promptscript/commit/400cdc6e6b82798c73caf389bb916d01a5c99f8f))
+* **resolver:** keep skill examples when [@extend](https://github.com/extend) adds more ([#961](https://github.com/mrwogu/promptscript/issues/961)) ([4d3cb41](https://github.com/mrwogu/promptscript/commit/4d3cb4188c52a4b7e047842778579ccc580c90fe))
+* **resolver:** merge [@extend](https://github.com/extend) paths into skill properties ([#1029](https://github.com/mrwogu/promptscript/issues/1029)) ([2cdbf62](https://github.com/mrwogu/promptscript/commit/2cdbf620798e25d734de8725aa773fa4e631062a))
+* **resolver:** name the .prs file in the skill value warning ([#1022](https://github.com/mrwogu/promptscript/issues/1022)) ([b6b3739](https://github.com/mrwogu/promptscript/commit/b6b3739c299e1151875f3a0bccbbd37887d40551))
+* **resolver:** name the file of agent and command findings ([#1012](https://github.com/mrwogu/promptscript/issues/1012)) ([b30b081](https://github.com/mrwogu/promptscript/commit/b30b081aec64701f9b27073f6b04e5dc127b634f))
+* **resolver:** send registry tokens only over https ([#996](https://github.com/mrwogu/promptscript/issues/996)) ([c16f132](https://github.com/mrwogu/promptscript/commit/c16f1322549fa1bb40d7783d5cec1013e878e560))
+* **resolver:** show the exact line of findings in skill text ([#1011](https://github.com/mrwogu/promptscript/issues/1011)) ([a628692](https://github.com/mrwogu/promptscript/commit/a628692a486ec453b2d2b9e4352006643e5422f9))
+* **resolver:** write .prs skill contracts into the frontmatter ([#904](https://github.com/mrwogu/promptscript/issues/904)) ([35c6b0e](https://github.com/mrwogu/promptscript/commit/35c6b0ef447547948c04f50faa5ef52bf5ed3e25)), refs [#846](https://github.com/mrwogu/promptscript/issues/846)
+* **server:** check the Host header, warn on open bind ([#830](https://github.com/mrwogu/promptscript/issues/830)) ([854a524](https://github.com/mrwogu/promptscript/commit/854a524dd09dd54684527ce8fcb23f30b05e9c72))
+* **server:** close the socket of an upgrade to a malformed URL ([#953](https://github.com/mrwogu/promptscript/issues/953)) ([719f60e](https://github.com/mrwogu/promptscript/commit/719f60ee784bb616e71de2150cc6fd9db6eae43e))
+* **server:** keep credentials in the config out of the file API ([#1041](https://github.com/mrwogu/promptscript/issues/1041)) ([5fdad4e](https://github.com/mrwogu/promptscript/commit/5fdad4e51553419660865748d39d743b09828d0d))
+* **validator:** check skills and agents in blocks with a text ([#1081](https://github.com/mrwogu/promptscript/issues/1081)) ([7cc6a4d](https://github.com/mrwogu/promptscript/commit/7cc6a4da049770ff078005a03280d3c552a7a015))
+* **validator:** close the PS005 and PS014 injection holes from [#602](https://github.com/mrwogu/promptscript/issues/602) ([#793](https://github.com/mrwogu/promptscript/issues/793)) ([b56c29a](https://github.com/mrwogu/promptscript/commit/b56c29af94958b21600617d48950c85fe64365c3))
+* **validator:** do not read source positions of mixed values as text ([#1034](https://github.com/mrwogu/promptscript/issues/1034)) ([ff37b2a](https://github.com/mrwogu/promptscript/commit/ff37b2a47a2259353409e143302b993ebef3a97e))
+* **validator:** do not read source positions of types as text ([#1032](https://github.com/mrwogu/promptscript/issues/1032)) ([e585cad](https://github.com/mrwogu/promptscript/commit/e585cadd20c9050732f639810187a90a707b2a7f))
+* **validator:** match blocked patterns in decomposed text ([#952](https://github.com/mrwogu/promptscript/issues/952)) ([4a431c0](https://github.com/mrwogu/promptscript/commit/4a431c092ad34f297f275db0a16bbdca8c3bbc30))
+* **validator:** match compatibility characters in PS011 ([#968](https://github.com/mrwogu/promptscript/issues/968)) ([fc9b571](https://github.com/mrwogu/promptscript/commit/fc9b571024c87571a48c02865d55e9f4b9e87701))
+* **validator:** report a match after "forget to always" ([#893](https://github.com/mrwogu/promptscript/issues/893)) ([40a20f6](https://github.com/mrwogu/promptscript/commit/40a20f6a9a29e2dbfca12c8a71cc51a1ce81cb96))
+* **validator:** report an agent or a command lost by an [@extend](https://github.com/extend) ([#1075](https://github.com/mrwogu/promptscript/issues/1075)) ([e541194](https://github.com/mrwogu/promptscript/commit/e54119498879808c6360b34d7d1737e69686658e))
+* **validator:** scan dash items and report real lines of text hits ([#829](https://github.com/mrwogu/promptscript/issues/829)) ([33e0d7c](https://github.com/mrwogu/promptscript/commit/33e0d7c724b053b8b3058ab91b976710c6088cf9))
+
 ## [1.29.1](https://github.com/mrwogu/promptscript/compare/v1.29.0...v1.29.1) (2026-11-04)
 
 
